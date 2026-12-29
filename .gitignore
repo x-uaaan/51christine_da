@@ -1,0 +1,35 @@
+# Only publish the website + monthly report data; exclude raw research dumps & local files
+.workbuddy-ai/
+*.har
+*.png
+_build.py
+_patch.py
+_check.js
+_data_line.txt
+_auth_test.txt
+
+# Raw exploration / intermediate exports (contain broader source data, not needed by the site)
+key_msgs.txt
+lp_ops_msgs.json
+master_list.txt
+ref_msgs.json
+data/chunks/
+data/*.txt
+data/bm.json
+data/dec_m.json
+data/dec_ref.json
+data/fee.json
+data/m_cycle.json
+data/nov_m.json
+data/nov_ref.json
+data/oct_m.json
+data/oct_ref.json
+data/one_row.json
+data/ov_*.json
+data/overview.json
+data/overview_head.json
+data/ref_rules.json
+data/ref_settle.json
+data/ref_target.json
+data/t.json
+data/test.csv
