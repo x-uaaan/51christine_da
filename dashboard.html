@@ -328,6 +328,7 @@ if(hdSub) hdSub.textContent = `有效學員 ${N_ALL} 位 · 目前為現有學�
 const ceil = Math.ceil;
 const pct = (v,n)=>n? v/n*100 : 0;
 const s1 = v => Number(v).toFixed(1);
+const fp = v => String(Number(v.toFixed(2)));
 const el = id => document.getElementById(id);
 
 // 分組定義（依生命週期月數）
@@ -357,15 +358,16 @@ function renderK(){
   const {n,c,achieved,g}=stats(curG);
   const achPct=pct(achieved,n);
   const mGoal = n*MT/100, rGoal = n*(MT*RF)/100, m4Goal = n*M4T/100;
-  const regPct = MT*RF;
+  const regPct = MT*RF, m4RegPct = M4T*RF, m4RegGoal = n*m4RegPct/100;
   const isAll = curG==='ALL', isM4 = curG==='M4';
 
   let marks='';
   if(isAll){
     marks += markHTML(MT,'',`每月目標 ${MT}%`);
-    marks += markHTML(regPct,'zz',`轉正 ${s1(regPct)}%`);
+    marks += markHTML(regPct,'zz',`轉正 ${fp(regPct)}%`);
   } else if(isM4){
     marks += markHTML(M4T,'',`M4 目標 ${M4T}%`);
+    marks += markHTML(m4RegPct,'zz',`轉正 ${fp(m4RegPct)}%`);
   }
   const bracket = curC==='all3' ? `<div class="bracket" style="left:0;width:${achPct}%"><span>達標＋預計 ${s1(achPct)}%</span></div>` : '';
 
@@ -394,13 +396,13 @@ function renderK(){
     const good=achieved>=ceil(mGoal);
     verdict=good?'已達每月目標':'未達每月目標';
     vcls=good?'v-good':'v-bad';
-    cap=`每月目標 ${MT}%（${ceil(mGoal)} 位）· 轉正目標 ${s1(regPct)}%（${ceil(rGoal)} 位）`;
+    cap=`每月目標 ${MT}%（${ceil(mGoal)} 位）· 轉正目標 ${fp(regPct)}%（${ceil(rGoal)} 位）`;
   } else if(isM4){
     big=`<b>${s1(achPct)}%</b> <small>${achieved}/${n} 位</small>`;
     const good=achieved>=ceil(m4Goal);
     verdict=good?`已達 M4 目標 ${M4T}%`:`未達 M4 目標 ${M4T}%`;
     vcls=good?'v-good':'v-bad';
-    cap=`M4 目標 ${M4T}%（${n} × ${M4T}% ＝ ${(n*M4T/100).toFixed(2)} → 向上取整 ${ceil(m4Goal)} 位）`;
+    cap=`M4 目標 ${M4T}%（固定，${ceil(m4Goal)} 位）· M4 轉正目標 ${fp(m4RegPct)}%（${M4T}% × ${fp(RF*100)}%，${ceil(m4RegGoal)} 位）`;
   } else {
     big=`<b>${s1(achPct)}%</b> <small>${achieved}/${n} 位</small>`;
     verdict='無個別目標'; vcls='v-na';
@@ -415,8 +417,9 @@ function renderK(){
   el('k-formula').innerHTML=
     `<b>定義</b>：課耗達標＝已完成 ≥ 低消；本月預計可完成＝完課＋已約 ≥ 低消；落後＝完課＋已約 &lt; 低消<span class="sep">|</span>`+
     `<b>${MLAB}｜每月目標 ${MT}%</b>＝${N_ALL} × ${MT}% ＝ ${(N_ALL*MT/100).toFixed(2)} → 向上取整 <b>${ceil(N_ALL*MT/100)} 位</b>`+
-    `<span class="sep">|</span><b>轉正目標（${MT}% × ${RF*100}%）</b>＝${s1(regPct)}%＝${N_ALL} × ${s1(regPct)}% ＝ ${(N_ALL*MT/100*RF).toFixed(2)} → 向上取整 <b>${ceil(N_ALL*MT/100*RF)} 位</b>`+
-    `<span class="sep">|</span><b>M4 目標 ${M4T}%</b>＝${m4n} × ${M4T}% ＝ ${(m4n*M4T/100).toFixed(2)} → 向上取整 <b>${ceil(m4n*M4T/100)} 位</b>`;
+    `<span class="sep">|</span><b>轉正目標（${MT}% × ${RF*100}%）</b>＝${fp(regPct)}%＝${N_ALL} × ${fp(regPct)}% ＝ ${(N_ALL*MT/100*RF).toFixed(2)} → 向上取整 <b>${ceil(N_ALL*MT/100*RF)} 位</b>`+
+    `<span class="sep">|</span><b>M4 目標 ${M4T}%（固定）</b>＝${m4n} × ${M4T}% ＝ ${(m4n*M4T/100).toFixed(2)} → 向上取整 <b>${ceil(m4n*M4T/100)} 位</b>`+
+    `<span class="sep">|</span><b>M4 轉正目標（${M4T}% × ${fp(RF*100)}%）</b>＝${fp(m4RegPct)}%＝${m4n} × ${fp(m4RegPct)}% ＝ ${(m4n*m4RegPct/100).toFixed(2)} → 向上取整 <b>${ceil(m4n*m4RegPct/100)} 位</b>`;
 }
 
 function renderF(){
