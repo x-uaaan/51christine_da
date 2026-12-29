@@ -1,0 +1,1 @@
+window.SCRM_INDEX = {"2026-12":{"label":"2026 年 12 月","file":"data/2026-12.js","monthlyTarget":67.6,"regularFactor":0.95,"m4Target":79,"coverageTarget":80,"refTarget":1,"allowance":500,"doubleAllowance":1000,"note":"覆蓋率綠／黃／紅取自 12 月一人一ID 總覽表（推測／待驗證）"}};

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html data-page-node-id="QPF21la9mDSlrqXlhoagi6" lang="zh-Hant"><head data-page-node-id="XoOzu6UPy52EbEacLrcJc2">
+<meta data-page-node-id="l4Jd057NZtNPaBT8mePn6E" charset="UTF-8">
+<meta data-page-node-id="ilFuCWulGu2gM2ndl3pVie" name="viewport" content="width=device-width, initial-scale=1">
+<title data-page-node-id="H6eTlARlAYAmEgprGYzEBB" data-pnid-children="LHiy0j9Q0TY6YH1nG35PWm">51christine｜12 月個人作戰儀表板</title>
+<style data-page-node-id="crrlV0At4fRuNbFsauQUDi" data-pnid-children="4sFN16OumEWfVN3zrQLZ26">
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#1b2733; --muted:#6b7a8a; --line:#e2e8ef;
+  --brand:#2563eb; --brand-soft:#e8f0fe;
+  --green:#1f9d63; --green-l:#8ad9b4; --green-bg:#e7f7ef;
+  --amber:#e8a838; --amber-bg:#fdf3e0;
+  --red:#e2564f; --red-bg:#fdecea;
+  --gray:#cbd5e1;
+  --shadow:0 1px 2px rgba(16,32,52,.04),0 6px 20px rgba(16,32,52,.05);
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{background:linear-gradient(120deg,#12335c,#1d4e89 60%,#2563eb);color:#fff}
+.hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:22px 0 18px}
+.hd h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.3px}
+.hd .sub{font-size:12.5px;opacity:.86;margin-top:3px}
+.hd .badge{font-size:11.5px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+  padding:4px 10px;border-radius:999px;font-weight:600}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+.nav-in{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.nav-in a{white-space:nowrap;font-size:13.5px;font-weight:700;color:var(--muted);
+  padding:8px 14px;border-radius:9px;transition:.15s}
+.nav-in a:hover{background:var(--brand-soft);color:var(--brand)}
+.nav-in a.on{background:var(--brand);color:#fff}
+
+main{padding:26px 0 70px}
+section{scroll-margin-top:64px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:22px 24px}
+.sec-h{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.sec-h .n{width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:none}
+.sec-h h2{margin:0;font-size:18px;font-weight:800}
+.sec-desc{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+
+/* Selectors */
+.ctrl{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:flex-end;margin-bottom:18px;
+  padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:11px}
+.ctrl-g .lab{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.4px;margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12.5px;font-weight:600;
+  padding:6px 11px;border-radius:8px;cursor:pointer;transition:.14s}
+.pill:hover{border-color:var(--brand);color:var(--brand)}
+.pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill.on.soft{background:var(--brand);border-color:var(--brand)}
+
+/* Big readout */
+.readout{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.readout .big{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.5px}
+.readout .big small{font-size:15px;font-weight:700;color:var(--muted)}
+.readout .verdict{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.v-good{background:var(--green-bg);color:var(--green)}
+.v-bad{background:var(--red-bg);color:var(--red)}
+.v-na{background:#eef2f6;color:var(--muted)}
+.readout .cap{font-size:12.5px;color:var(--muted)}
+
+/* Horizontal stacked bar */
+.bar-wrap{position:relative;padding-top:30px;padding-bottom:28px}
+.bar{position:relative;height:40px;border-radius:9px;background:#edf1f5;overflow:visible;display:flex}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;
+  color:#fff;position:relative;transition:width .35s ease, opacity .2s}
+.seg:first-child{border-radius:9px 0 0 9px}
+.seg:last-child{border-radius:0 9px 9px 0}
+.seg.only{border-radius:9px}
+.seg.ok{background:var(--green)}
+.seg.plan{background:var(--green-l);color:#0d5c3a}
+.seg.plan::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 6px,transparent 6px 12px);pointer-events:none}
+.seg.lag{background:var(--red)}
+.seg.c-green{background:var(--green)}
+.seg.c-yellow{background:var(--amber);color:#5a3c00}
+.seg.c-red{background:var(--red)}
+.seg.c-none{background:#e5ebf1;color:var(--muted)}
+.seg.dim{opacity:.28}
+.seg .pct{position:relative;z-index:1;text-shadow:0 1px 1px rgba(0,0,0,.08)}
+
+/* target markers */
+.mark{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2.5px dashed var(--ink);z-index:5;pointer-events:none}
+.mark .mlab{position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+  font-size:10.5px;font-weight:800;color:var(--ink);white-space:nowrap;
+  background:#fff;padding:1px 5px;border-radius:5px;border:1px solid var(--line)}
+.mark.zz{border-color:#8a5a00}
+.mark.zz .mlab{color:#8a5a00;top:auto;bottom:-22px}
+.bracket{position:absolute;top:2px;height:6px;border-top:2px solid var(--ink);border-left:2px solid var(--ink);
+  border-right:2px solid var(--ink);z-index:4;pointer-events:none}
+.bracket span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;
+  color:var(--ink);white-space:nowrap}
+
+/* Legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+.li{display:flex;align-items:center;gap:7px;font-size:12.5px}
+.li .dot{width:11px;height:11px;border-radius:3px;flex:none}
+.li .dot.ok{background:var(--green)}
+.li .dot.plan{background:var(--green-l);border:1px dashed #3f9e72}
+.li .dot.lag{background:var(--red)}
+.li .dot.c-green{background:var(--green)}
+.li .dot.c-yellow{background:var(--amber)}
+.li .dot.c-red{background:var(--red)}
+.li .dot.c-none{background:#e5ebf1;border:1px solid var(--line)}
+.li b{font-weight:800}
+.li .muted{color:var(--muted)}
+
+/* Formula strip */
+.formula{margin-top:14px;padding:10px 12px;background:#f8fafc;border:1px solid var(--line);
+  border-radius:9px;font-size:11.5px;color:var(--muted);line-height:1.75}
+.formula b{color:var(--ink)}
+.formula .sep{display:inline-block;margin:0 7px;color:#c3cdd8}
+
+/* Referral chart */
+.ref-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ref-big{font-size:40px;font-weight:800;color:var(--green);line-height:1}
+.ref-chart{position:relative;padding:6px 0 4px}
+.rrow{display:flex;align-items:center;gap:12px;margin:10px 0}
+.rrow .rlab{width:74px;flex:none;font-size:12.5px;font-weight:700;color:var(--muted)}
+.rtrack{position:relative;flex:1;height:30px;background:#edf1f5;border-radius:7px}
+.rfill{height:100%;border-radius:7px;display:flex;align-items:center;padding-left:10px;
+  font-size:12.5px;font-weight:800;color:#fff}
+.rfill.goal{background:var(--gray);color:#334155;width:50%}
+.rfill.act{background:var(--green);width:100%}
+.rmark{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--ink)}
+.rmark .lab{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10px;
+  font-weight:800;color:var(--ink);white-space:nowrap;background:#fff;padding:0 4px}
+.ref-notes{font-size:12px;color:var(--muted);margin-top:10px}
+.ref-notes b{color:var(--ink)}
+
+footer{font-size:11.5px;color:var(--muted);line-height:1.8;border-top:1px solid var(--line);
+  padding-top:16px;margin-top:8px}
+footer b{color:var(--ink)}
+.tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;vertical-align:middle}
+.tag.fact{background:var(--green-bg);color:var(--green)}
+.tag.guess{background:var(--amber-bg);color:#9a6a00}
+/* Toolbar */
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding:12px 0;border-bottom:1px solid var(--line)}
+.tb-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tb-label{font-size:12.5px;font-weight:700;color:var(--muted)}
+.tb-select{font-size:13.5px;font-weight:700;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:9px;padding:7px 12px;cursor:pointer;font-family:inherit}
+.tb-stamp{font-size:11.5px;color:var(--muted)}
+@media(max-width:640px){
+  .card{padding:18px 15px}.readout .big{font-size:28px}
+  .seg{font-size:10px}.ctrl{padding:10px}
+}
+</style>
+</head>
+<body data-page-node-id="Nj9jNHHHn5EHPEXSO3P01s">
+<header data-page-node-id="Fg0RzruIUYtOYEMO4Uc4Rg">
+  <div data-page-node-id="D6LGq2VwrqiTCuN6luODKx" class="wrap hd">
+    <div data-page-node-id="FCCnTkYbvC79mWhgbzCliN">
+      <h1 data-page-node-id="ltBtyTb7R8dwFuywfO1TPG">51christine｜12 月個人作戰儀表板</h1>
+      <div data-page-node-id="4LFHgNUytUUaez9Lxa1AWf" class="sub" id="hd-sub">有效學員 · 目前為現有學生的數據表達 · 單月無比較板</div>
+    </div>
+    <span data-page-node-id="WVy4PAWYtEZxbz6jj3OqXC" class="badge">資料來源：SCRM「我的學員 → 有效學員」</span>
+  </div>
+</header>
+
+<div class="wrap toolbar">
+  <div class="tb-group">
+    <span class="tb-label">報表月份</span>
+    <select class="tb-select" id="month-sel"></select>
+    <span class="tb-stamp" id="month-stamp"></span>
+  </div>
+</div>
+
+<nav data-page-node-id="9UvleQGZGWJcPg1TsSZSlt">
+  <div data-page-node-id="rnMhew7dfcIB30sB2YFOwg" class="wrap nav-in" id="nav">
+    <a data-page-node-id="0sKI2Q0ptWDCDP8Ho0CVRu" href="#kehao" class="on">1. 課耗</a>
+    <a data-page-node-id="Mv1e4Rm0gUYzGemq0a8PHz" href="#fugai">2. 覆蓋率</a>
+    <a data-page-node-id="PaysE818c8H8sb0PTEzC26" href="#zhuanjie">3. 轉介紹</a>
+  </div>
+</nav>
+
+<main data-page-node-id="bJv2LtGOnSUEzCZHazYOIC" class="wrap">
+
+<!-- 1. 課耗 -->
+<section data-page-node-id="hZjLI6P7ur5o5zq3B46kDC" id="kehao">
+  <div data-page-node-id="2IDshrqEgxp4cSpm58OWiE" class="card">
+    <h2 data-page-node-id="5lxjH8x2whrnIu3ib47011" class="sec-h"><span data-page-node-id="EITLor4p1ZDBuSPHvoUNMJ" class="n">1</span>課耗 <span data-page-node-id="sRJRM1uRL0VoBVi6WV0NXR" style="font-size:13px;color:var(--muted);font-weight:600">上課次數</span> <span data-page-node-id="RxeOK75u6nteIztFmzXeyi" class="tag fact">資料事實</span></h2>
+    <p data-page-node-id="rCf4KB04ppO9NP8bBcSdLN" class="sec-desc">高課耗＝課耗 ≥ 低消。下方僅用一條橫向長條呈現，可切換學員群組與課耗狀態；虛線為目標，圖例列出每一類的精確人數。</p>
+
+    <div data-page-node-id="aTUQFUjDd4pW81ac3oG3PI" class="ctrl">
+      <div data-page-node-id="ylrI36ZNm7StTUsniqHJOy" class="ctrl-g">
+        <div data-page-node-id="Yu0ftXAeBX50JW8RFDvMqw" class="lab">學員群組</div>
+        <div data-page-node-id="qzhD6KLhn0xNMg7LdqoLa8" class="pills" id="g-sel">
+          <button data-page-node-id="LqdrzusorO41hEbzRjPJQD" class="pill on soft" data-g="ALL" id="pill-ALL">全部</button>
+          <button data-page-node-id="e7adjylrZPMlMhC01hR5Ih" class="pill" data-g="M4" id="pill-M4">M4</button>
+          <button data-page-node-id="Dqrol9VTrpEHcnEF2oIOov" class="pill" data-g="M5" id="pill-M5">M5</button>
+          <button data-page-node-id="PifCRCFQ6nAmE2LczOeHkD" class="pill" data-g="M6P" id="pill-M6P">M6+</button>
+          
+        </div>
+      </div>
+      
+    </div>
+
+    <div data-page-node-id="8xCk0bFfJ9ZkmxcqrXaCSh" class="readout">
+      <div data-page-node-id="o1XI8hLvLvwxwFBzI6Y2Tc" class="big" id="k-big">—</div>
+      <div data-page-node-id="pVF3GmChz3e16xwZtzQx0m" class="verdict" id="k-verdict">—</div>
+      <div data-page-node-id="CZCpNUxH9005Km1ueDujpL" class="cap" id="k-cap"></div>
+    </div>
+
+    <div data-page-node-id="yKbr1WzGUGaNiENmGTDF12" class="bar-wrap">
+      <div data-page-node-id="jnQ2E7h6wjugAyzzxhGUfX" class="bar" id="k-bar"></div>
+    </div>
+    <div data-page-node-id="YUeCwuGJJpcAGz7RgYATrn" class="legend" id="k-legend"></div>
+
+    <div data-page-node-id="poyAIgb7M1cCtnGBhNq7vV" class="formula" id="k-formula"></div>
+  </div>
+</section>
+
+<!-- 2. 覆蓋率 -->
+<section data-page-node-id="HxahR0HliuUq7Mu5RqsBJ4" id="fugai">
+  <div data-page-node-id="mqVQxz373AoMGgn2X600Lq" class="card">
+    <h2 data-page-node-id="xyi0G03UvrKJQu53M1dyK4" class="sec-h"><span data-page-node-id="ljA8BzoUMILSLj9DIwE8CO" class="n">2</span>覆蓋率 <span data-page-node-id="AcGrXU1d8aiu53T9S7S1IP" class="tag fact">資料事實</span> <span data-page-node-id="noUkvVGiU2WMie1njZq7Bj" class="tag guess">認列待驗證</span></h2>
+    <p data-page-node-id="5eAbmfbEP8haJlCma1KzzG" class="sec-desc">綠＋黃＋紅＝已覆蓋；每月需達 80% 有效學員。虛線為 80% 目標，黃條在虛線之下即未達標。</p>
+
+    <div data-page-node-id="vZS3lPST9LFLCweoUMZLEU" class="readout">
+      <div data-page-node-id="nQ833QoaCALgSsph2AMvTW" class="big" id="f-big">—</div>
+      <div data-page-node-id="Mhr0w1JGwD5qdPJ63hQ6E1" class="verdict" id="f-verdict">—</div>
+      <div data-page-node-id="FFAvyYDRvkN1JkAhUFbCsE" class="cap" id="f-cap"></div>
+    </div>
+
+    <div data-page-node-id="k8SZipgcqGBIeenT76iPO7" class="bar-wrap">
+      <div data-page-node-id="9YC2MgLglzgdNREbk7brUJ" class="bar" id="f-bar"></div>
+    </div>
+    <div data-page-node-id="hVC7zEYg5uS7HbHSVn8Dv5" class="legend" id="f-legend"></div>
+
+    <div data-page-node-id="LZRLH06C1SSXH60jS0FEWm" class="formula" id="f-formula"></div>
+  </div>
+</section>
+
+<!-- 3. 轉介紹 -->
+<section data-page-node-id="lw5ekzL7da9StkTNK1rLjI" id="zhuanjie">
+  <div data-page-node-id="sPXhrDxMpZWFjUt9ZChInP" class="card">
+    <h2 data-page-node-id="B6vjHDajNaLgcLSUtnD6bG" class="sec-h"><span data-page-node-id="vyt6UhDvfoGqd3bjdys78z" class="n">3</span>轉介紹 <span data-page-node-id="yNdBBHe40IhVrERh37IyaF" class="tag fact">資料事實</span></h2>
+    <p data-page-node-id="39Gfu4M2O2KbyxRUS8j1Hd" class="sec-desc">本月目標 1 位；出現在 SCRM「本月推薦用戶數」即認定有效。達目標津貼 500，翻倍（200%）津貼 1,000。</p>
+
+    <div data-page-node-id="kcuxQ0s9vH0do4C4fhLflB" class="ref-top">
+      <div data-page-node-id="XWO6AW14sl6IZoQ7U9H7Oe" class="ref-big" id="r-pct">—</div>
+      <div data-page-node-id="Fni65S0ZFnnS0ygsyQDPaS">
+        <div data-page-node-id="RrpA4C12UeuOS5xOR5X2vl" id="r-title" style="font-weight:800;font-size:15px">—</div>
+        <div data-page-node-id="RHofpJVuzmkE3hVM9ORy1F" class="cap" id="r-sub" style="font-size:12.5px;color:var(--muted)"></div>
+      </div>
+    </div>
+
+    <div data-page-node-id="V6UOyAO2DBDXnvkj7WPO3e" class="ref-chart" id="r-chart"></div>
+    <div data-page-node-id="aLRfiVshOTtdr5LefXtcvi" class="ref-notes" id="r-notes">64128263 Gene、63944466 Bonnie</div>
+
+    <div data-page-node-id="1QOvhBEq3KppldphV3sL2D" class="formula" id="r-formula"></div>
+  </div>
+</section>
+
+<footer data-page-node-id="k2DMj3Ie1acWpcheqodIJM">
+  <b data-page-node-id="9yMc294CvXrCzGGu3X3dzs">資料口徑：</b>百分比與人數為「資料事實」，取自 SCRM「我的學員 → 有效學員」，人數依當月資料檔而定；課耗分類採「課耗達標＝已完成 ≥ 低消」「本月預計可完成＝完課＋已約 ≥ 低消」「落後＝完課＋已約 &lt; 低消」，百分比算得之目標人數皆向上取整。<br data-page-node-id="JdOkdbJTRhzFQEGD8cEdrr">
+  <b data-page-node-id="tuhO4KtRx8vEVi78s3tvc9">推測／待驗證：</b>覆蓋率綠／黃／紅認列取自 12 月一人一ID 總覽表（與 SCRM「本月未通話且有效 43 位」口徑不同），結算前建議與 coach 確認差額；首月為現有學生數據表達，下月起可加月／年比較板。
+</footer>
+
+</main>
+
+<script src="data/index.js"></script>
+<script>
+(function(){
+  const IDX = window.SCRM_INDEX || {};
+  const keys = Object.keys(IDX).sort().reverse();
+  const qs = new URLSearchParams(location.search);
+  const req = qs.get('m');
+  const CUR = (req && IDX[req]) ? req : (keys[0] || '2026-12');
+  const CFG = IDX[CUR] || {};
+  const sel = document.getElementById('month-sel');
+  keys.forEach(k=>{
+    const o=document.createElement('option');
+    o.value=k; o.textContent=(IDX[k].label||k);
+    if(k===CUR) o.selected=true;
+    sel.appendChild(o);
+  });
+  document.getElementById('month-stamp').textContent = '資料檔：' + (CFG.file || ('data/'+CUR+'.js'));
+  sel.addEventListener('change',()=>{ location.search='?m='+encodeURIComponent(sel.value); });
+  const file = CFG.file || ('data/'+CUR+'.js');
+  const tag=document.createElement('script');
+  tag.src=file;
+  tag.onload=function(){ window.__boot(CUR, CFG, IDX); };
+  tag.onerror=function(){ document.body.insertAdjacentHTML('afterbegin','<div style="padding:16px;background:#fdecea;color:#a12">無法載入資料檔 '+file+'，請確認 data/ 資料夾存在。</div>'); };
+  document.head.appendChild(tag);
+})();
+</script>
+
+<script>
+window.__boot = function(CUR, CFG, IDX){
+const DATA = (window.SCRM_MONTHS||{})[CUR];
+if(!DATA){ console.error('No data for month', CUR); return; }
+const MLAB = CFG.label || CUR;
+const titleEl = document.querySelector('header h1');
+if(titleEl) titleEl.textContent = '51christine｜' + MLAB + '個人作戰儀表板';
+const MT = CFG.monthlyTarget!=null ? CFG.monthlyTarget : 67.6;
+const RF = CFG.regularFactor!=null ? CFG.regularFactor : 0.95;
+const M4T = CFG.m4Target!=null ? CFG.m4Target : 79;
+const FT = CFG.coverageTarget!=null ? CFG.coverageTarget : 80;
+const RG = CFG.refTarget!=null ? CFG.refTarget : 1;
+const AL = CFG.allowance!=null ? CFG.allowance : 500;
+const DA = CFG.doubleAllowance!=null ? CFG.doubleAllowance : 1000;
+
+const ST = DATA.students;
+const N_ALL = ST.length;
+// 動態帶入人數（人數不固定在 95）
+const G_TEST = {
+  ALL:()=>true, M4:s=>s.stage===4, M5:s=>s.stage===5, M6P:s=>s.stage>=6, M5P:s=>s.stage>=5
+};
+const cnt = k => ST.filter(G_TEST[k]).length;
+const hdSub = document.getElementById('hd-sub');
+if(hdSub) hdSub.textContent = `有效學員 ${N_ALL} 位 · 目前為現有學生的數據表達 · 單月無比較板`;
+[['ALL','全部'],['M4','M4'],['M5','M5'],['M6P','M6+']].forEach(([k,lab])=>{
+  const b=document.getElementById('pill-'+k);
+  if(b) b.textContent = lab + ' ' + cnt(k);
+});
+const ceil = Math.ceil;
+const pct = (v,n)=>n? v/n*100 : 0;
+const s1 = v => Number(v).toFixed(1);
+const el = id => document.getElementById(id);
+
+// 分組定義（依生命週期月數）
+const GROUPS = {
+  ALL:{label:'全部有效學員', test:()=>true},
+  M4 :{label:'M4',           test:s=>s.stage===4},
+  M5 :{label:'M5',           test:s=>s.stage===5},
+  M6P:{label:'M6+',          test:s=>s.stage>=6},
+  M5P:{label:'M5+',          test:s=>s.stage>=5}
+};
+const CAT = s => s.end>=s.low ? 'ok' : (s.end+s.on>=s.low ? 'plan' : 'lag');
+const CATNAME = {ok:'課耗達標', plan:'本月預計可完成', lag:'落後需追'};
+const CATCOLOR = {ok:'ok', plan:'plan', lag:'lag'};
+let curG='ALL', curC='all3';
+
+function stats(gkey){
+  const g=GROUPS[gkey], arr=ST.filter(g.test), n=arr.length;
+  const c={ok:0,plan:0,lag:0};
+  arr.forEach(s=>c[CAT(s)]++);
+  return {n,c,achieved:c.ok+c.plan,g};
+}
+function markHTML(leftPct, cls, label){
+  if(leftPct<0||leftPct>100) return '';
+  return `<div class="mark ${cls||''}" style="left:${leftPct}%"><span class="mlab">${label}</span></div>`;
+}
+function renderK(){
+  const {n,c,achieved,g}=stats(curG);
+  const achPct=pct(achieved,n);
+  const mGoal = n*MT/100, rGoal = n*(MT*RF)/100, m4Goal = n*M4T/100;
+  const regPct = MT*RF;
+  const isAll = curG==='ALL', isM4 = curG==='M4';
+
+  let marks='';
+  if(isAll){
+    marks += markHTML(MT,'',`每月目標 ${MT}%`);
+    marks += markHTML(regPct,'zz',`轉正 ${s1(regPct)}%`);
+  } else if(isM4){
+    marks += markHTML(M4T,'',`M4 目標 ${M4T}%`);
+  }
+  const bracket = curC==='all3' ? `<div class="bracket" style="left:0;width:${achPct}%"><span>達標＋預計 ${s1(achPct)}%</span></div>` : '';
+
+  let segs='';
+  if(curC==='all3'){
+    segs=[['ok',c.ok],['plan',c.plan],['lag',c.lag]].map(([k,v])=>{
+      const w=pct(v,n), lab=w>=7?`<span class="pct">${s1(w)}%</span>`:'';
+      return `<div class="seg ${CATCOLOR[k]}" style="width:${w}%" title="${CATNAME[k]} ${v} 位 (${s1(w)}%)">${lab}</div>`;
+    }).join('');
+  } else {
+    const k=curC, w=pct(c[k],n);
+    segs=`<div class="seg ${CATCOLOR[k]} only" style="width:${w}%" title="${CATNAME[k]} ${c[k]} 位 (${s1(w)}%)">${w>=6?`<span class="pct">${s1(w)}%</span>`:''}</div>`;
+  }
+  el('k-bar').innerHTML=segs+marks+bracket;
+
+  const items=[['ok',c.ok],['plan',c.plan],['lag',c.lag]].map(([k,v])=>{
+    const dim = curC!=='all3' && curC!==k ? ' style="opacity:.4"' : '';
+    return `<div class="li"${dim}><span class="dot ${CATCOLOR[k]}"></span>${CATNAME[k]} <b>${v} 位</b><span class="muted">（${s1(pct(v,n))}%）</span></div>`;
+  });
+  items.push(`<div class="li" style="margin-left:auto;font-weight:700">合計 ${n} 位 · 達標＋預計 <b>${achieved} 位（${s1(achPct)}%）</b></div>`);
+  el('k-legend').innerHTML=items.join('');
+
+  let big, verdict, vcls, cap;
+  if(isAll){
+    big=`<b>${s1(achPct)}%</b> <small>${achieved}/${n} 位</small>`;
+    const good=achieved>=ceil(mGoal);
+    verdict=good?'已達每月目標':'未達每月目標';
+    vcls=good?'v-good':'v-bad';
+    cap=`每月目標 ${MT}%（${ceil(mGoal)} 位）· 轉正目標 ${s1(regPct)}%（${ceil(rGoal)} 位）`;
+  } else if(isM4){
+    big=`<b>${s1(achPct)}%</b> <small>${achieved}/${n} 位</small>`;
+    const good=achieved>=ceil(m4Goal);
+    verdict=good?`已達 M4 目標 ${M4T}%`:`未達 M4 目標 ${M4T}%`;
+    vcls=good?'v-good':'v-bad';
+    cap=`M4 目標 ${M4T}%（${n} × ${M4T}% ＝ ${(n*M4T/100).toFixed(2)} → 向上取整 ${ceil(m4Goal)} 位）`;
+  } else {
+    big=`<b>${s1(achPct)}%</b> <small>${achieved}/${n} 位</small>`;
+    verdict='無個別目標'; vcls='v-na';
+    cap=`${g.label} ${n} 位，未提供個別課耗目標百分比，僅呈現分佈`;
+  }
+  el('k-big').innerHTML=big;
+  el('k-verdict').textContent=verdict;
+  el('k-verdict').className='verdict '+vcls;
+  el('k-cap').textContent=cap;
+
+  const m4n=GROUPS.M4 ? ST.filter(GROUPS.M4.test).length : 55;
+  el('k-formula').innerHTML=
+    `<b>定義</b>：課耗達標＝已完成 ≥ 低消；本月預計可完成＝完課＋已約 ≥ 低消；落後＝完課＋已約 &lt; 低消<span class="sep">|</span>`+
+    `<b>${MLAB}｜每月目標 ${MT}%</b>＝${N_ALL} × ${MT}% ＝ ${(N_ALL*MT/100).toFixed(2)} → 向上取整 <b>${ceil(N_ALL*MT/100)} 位</b>`+
+    `<span class="sep">|</span><b>轉正目標（${MT}% × ${RF*100}%）</b>＝${s1(regPct)}%＝${N_ALL} × ${s1(regPct)}% ＝ ${(N_ALL*MT/100*RF).toFixed(2)} → 向上取整 <b>${ceil(N_ALL*MT/100*RF)} 位</b>`+
+    `<span class="sep">|</span><b>M4 目標 ${M4T}%</b>＝${m4n} × ${M4T}% ＝ ${(m4n*M4T/100).toFixed(2)} → 向上取整 <b>${ceil(m4n*M4T/100)} 位</b>`;
+}
+
+function renderF(){
+  const c={綠:0,黃:0,紅:0,無:0};
+  ST.forEach(s=>c[s.color]++);
+  const cov=c.綠+c.黃+c.紅, covPct=pct(cov,N_ALL), goal=ceil(N_ALL*FT/100);
+  const gap=goal-cov;
+  el('f-big').innerHTML=`<b>${s1(covPct)}%</b> <small>${cov}/${N_ALL} 位</small>`;
+  el('f-verdict').textContent = gap>0 ? `未達標，差 ${gap} 位` : '已達標';
+  el('f-verdict').className = 'verdict ' + (gap>0?'v-bad':'v-good');
+  el('f-cap').textContent=`${FT}% 目標＝${N_ALL} × ${FT}% ＝ ${goal} 位`;
+
+  const order=[['綠','c-green'],['黃','c-yellow'],['紅','c-red'],['無','c-none']];
+  const segs=order.map(([k,cls])=>{
+    const w=pct(c[k],N_ALL), lab=w>=6?`<span class="pct">${s1(w)}%</span>`:'';
+    return `<div class="seg ${cls}" style="width:${w}%" title="${k} ${c[k]} 位 (${s1(w)}%)">${lab}</div>`;
+  }).join('');
+  el('f-bar').innerHTML=segs+markHTML(FT,'',`${FT}% 目標（${goal} 位）`);
+
+  el('f-legend').innerHTML=
+    order.map(([k,cls])=>`<div class="li"><span class="dot ${cls}"></span>${k==='無'?'未覆蓋':k} <b>${c[k]} 位</b><span class="muted">（${s1(pct(c[k],N_ALL))}%）</span></div>`).join('')+
+    `<div class="li" style="margin-left:auto;font-weight:700">已覆蓋（綠＋黃＋紅）<b>${cov} 位（${s1(covPct)}%）</b></div>`;
+
+  el('f-formula').innerHTML=
+    `<b>${FT}% 目標</b>＝${N_ALL} × ${FT}% ＝ <b>${goal} 位</b><span class="sep">|</span>`+
+    `已覆蓋＝綠 ${c.綠} ＋ 黃 ${c.黃} ＋ 紅 ${c.紅} ＝ <b>${cov} 位（${s1(covPct)}%）</b>`+
+    `<span class="sep">|</span>電話接通（綠）、2 次未接＋LINE OA 傳達（紅）、只打 1 次未接（黃）皆算已覆蓋`+
+    (CFG.note?`<span class="sep">|</span>${CFG.note}`:'');
+}
+
+function renderR(){
+  const arr=DATA.summary.refReg || [];
+  const got=arr.length, goal=RG, rate=goal? got/goal*100 : 0;
+  el('r-pct').textContent=s1(rate)+'%';
+  el('r-title').textContent=`本月實際 ${got} 位 ／ 目標 ${goal} 位`;
+  el('r-sub').textContent=got>=2*goal?`達翻倍目標，津貼 ${DA}`:(got>=goal?`達本月目標，津貼 ${AL}`:'未達本月目標');
+
+  const scaleMax=Math.max(2*goal, got, 1);
+  const goalW=pct(goal,scaleMax), actW=pct(got,scaleMax);
+  el('r-chart').innerHTML=
+    `<div class="rrow"><div class="rlab">本月目標</div><div class="rtrack">
+       <div class="rfill goal" style="width:${goalW}%">${goal} 位（100%）</div>
+       <div class="rmark" style="left:${goalW}%"><span class="lab">100% 津貼 ${AL}</span></div>
+     </div></div>`+
+    `<div class="rrow"><div class="rlab">實際達成</div><div class="rtrack">
+       <div class="rfill act" style="width:${actW}%">${got} 位（${s1(rate)}%）</div>
+       <div class="rmark" style="left:${goalW}%"></div>
+     </div></div>`;
+
+  el('r-notes').innerHTML='<b>有效轉介紹（SCRM 本月推薦用戶數）：</b>'+
+    (arr.length?arr.map(s=>`${s.id} ${s.nick}`).join('、'):'無')+'。在 SCRM 出現即認定有效，不另做手機號核對。';
+  el('r-formula').innerHTML=
+    `<b>本月目標 ${goal} 位</b><span class="sep">|</span>實際 ${got} 位 ÷ ${goal} ＝ <b>${s1(rate)}%</b>`+
+    `<span class="sep">|</span>達目標（100%）津貼 ${AL}；翻倍（200%）津貼 ${DA}`;
+}
+
+const gSel=document.getElementById('g-sel');
+if(gSel) gSel.querySelectorAll('.pill').forEach(b=>b.addEventListener('click',()=>{
+  gSel.querySelectorAll('.pill').forEach(x=>x.classList.remove('on','soft'));
+  b.classList.add('on','soft'); curG=b.dataset.g; renderK();
+}));
+const cSel=document.getElementById('c-sel');
+if(cSel) cSel.querySelectorAll('.pill').forEach(b=>b.addEventListener('click',()=>{
+  cSel.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); curC=b.dataset.c; renderK();
+}));
+
+const navLinks=[...document.querySelectorAll('#nav a')];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+function syncNav(){
+  let idx=0;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<=110) idx=i; });
+  navLinks.forEach((a,i)=>a.classList.toggle('on',i===idx));
+}
+window.addEventListener('scroll',syncNav,{passive:true});
+
+renderK(); renderF(); renderR(); syncNav();
+};
+</script>
+
+
+</body></html>
