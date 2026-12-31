@@ -2,6 +2,7 @@
 .workbuddy-ai/
 *.har
 *.png
+*.miora
 _build.py
 _patch.py
 _check.js
